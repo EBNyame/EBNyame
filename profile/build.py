@@ -2,6 +2,7 @@
 
 Run by .github/workflows/profile.yml. Usage: build.py OUTPUT_DIR [data.json]
 """
+import datetime
 import json
 import os
 import pathlib
@@ -26,6 +27,22 @@ INK, CREAM = "#11151c", "#f7ecd4"
 GOLD, GREEN, RED, BLUE = "#f2b01e", "#1f9d61", "#dc4a30", "#3a66d9"
 THEMES = {"dark": dict(text="#f0f3f6", soft="#9aa4af", gold=GOLD),
           "light": dict(text="#1b2027", soft="#59636e", gold="#c98500")}
+# One kente-inspired pattern per month, January first: "." ground, "o" main thread, "x" second thread.
+# After each pattern come the two ground colours it uses in the header.
+MONTHS = [
+    ("o......o oo....oo xoo..oox .xoooox. .xoooox. xoo..oox oo....oo o......o", GREEN, RED),     # crossing
+    ("oooooooo .oxxxxo. ..oxxo.. ...oo... ...oo... ..oxxo.. .oxxxxo. oooooooo", RED, BLUE),      # hourglass
+    ("...oo... ...oo... ..xoox.. oooooooo oooooooo ..xoox.. ...oo... ...oo...", BLUE, GREEN),    # cross
+    ("o...o... oo..oo.. xoo.xoo. .xoo.xoo .xoo.xoo xoo.xoo. oo..oo.. o...o...", GREEN, BLUE),   # zigzag
+    ("oo..oo.. oo..oo.. ..xx..xx ..xx..xx oo..oo.. oo..oo.. ..xx..xx ..xx..xx", RED, GREEN),     # checks
+    ("...oo... ..oooo.. .oo..oo. oo.xx.oo ...oo... ..oooo.. .oo..oo. oo.xx.oo", BLUE, RED),      # peaks
+    ("o....... oo...... ooo..... oooo.... xxxxoooo xxxx.ooo xxxx..oo xxxx...o", GREEN, RED),     # stairs
+    ("oooooooo o......o o.xxxx.o o.xoox.o o.xoox.o o.xxxx.o o......o oooooooo", RED, BLUE),      # squares
+    ("oo.xx.oo oo.xx.oo oooooooo oo.xx.oo oo.xx.oo oooooooo oo.xx.oo oo.xx.oo", BLUE, GREEN),    # ladder
+    ("o..oo..o .o.oo.o. ..xoox.. oooxxooo oooxxooo ..xoox.. .o.oo.o. o..oo..o", GREEN, BLUE),    # sun
+    ("o......o oo....oo ooo..ooo ooooxxxx ooooxxxx ooo..ooo oo....oo o......o", RED, GREEN),     # bow
+    ("...xx... ..xoox.. .xoooox. xooxxoox xooxxoox .xoooox. ..xoox.. ...xx...", GREEN, BLUE),    # diamond
+]
 FONTS = pathlib.Path("node_modules/@fontsource/bricolage-grotesque/files")
 FACES = {w: TTFont(FONTS / f"bricolage-grotesque-latin-{w}-normal.woff") for w in (500, 800)}
 
@@ -54,29 +71,36 @@ def rect(x, y, w, h, fill, extra=""):
     return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{fill}" {extra}/>'
 
 
-def block(x, y, w, h, kind):
-    """One woven block of cloth: warp stripes, a stepped diamond, or weft bands."""
-    if kind == 0:
-        cols = [GOLD, GREEN, GOLD, RED, GOLD, INK, GOLD, RED, GOLD, GREEN, GOLD]
-        return "".join(rect(x + i * w / 11, y, w / 11 + .3, h, c) for i, c in enumerate(cols))
-    if kind == 1:
-        out = rect(x, y, w, h, GREEN)
-        for c, steps in ((INK, [(1, .14), (.72, .42), (.44, .7), (.2, 1)]), (GOLD, [(.72, .14), (.44, .42), (.2, .7)])):
-            for fw, fh in steps:
-                out += rect(x + w * (1 - fw) / 2, y + h * (1 - fh) / 2, w * fw, h * fh, c)
-        return out + rect(x + w * .4, y + h * .43, w * .2, h * .14, RED)
-    cols = [RED, GOLD, INK, GOLD, BLUE, GOLD, INK, GOLD, RED]
-    return "".join(rect(x, y + i * h / 9, w, h / 9 + .3, c) for i, c in enumerate(cols))
+def stripes(x, y, w, h):
+    """A woven block of plain warp stripes."""
+    cols = [GOLD, GREEN, GOLD, RED, GOLD, INK, GOLD, RED, GOLD, GREEN, GOLD]
+    return "".join(rect(x + i * w / 11, y, w / 11 + .3, h, c) for i, c in enumerate(cols))
+
+
+def pixels(x, y, w, h, pattern, thread):
+    """Path data for one thread colour of an 8 by 8 pattern."""
+    return "".join(f"M{x + c * w / 8:.1f} {y + r * h / 8:.1f}h{w / 8:.2f}v{h / 8:.2f}h{-w / 8:.2f}z"
+                   for r, row in enumerate(pattern.split()) for c, v in enumerate(row) if v == thread)
+
+
+def motif(x, y, w, h, month, ground):
+    """A woven block in one month's pattern."""
+    pattern = MONTHS[month - 1][0]
+    return rect(x, y, w, h, ground) + "".join(
+        f'<path fill="{color}" shape-rendering="crispEdges" d="{pixels(x, y, w, h, pattern, thread)}"/>'
+        for thread, color in (("o", GOLD), ("x", INK)))
 
 
 def hero():
     w, h, x0, sw, bh, rows = 1000, 400, 640, 60, 50, 6
+    month = datetime.date.today().month
     cloth = "".join(rect(x0 + i * sw / 6 + 4, 0, 2, h, [GOLD, CREAM, RED][i % 3], 'opacity=".45"') for i in range(36))
     for s in range(6):
         for r in range(rows):
-            kind = 0 if (s + r) % 2 else 1 + (s // 2 + r // 2) % 2
+            spot = (x0 + s * sw, r * bh, sw, bh)
+            woven = stripes(*spot) if (s + r) % 2 else motif(*spot, month, MONTHS[month - 1][1 + (s // 2 + r // 2) % 2])
             cloth += (f'<g class="w" style="animation-delay:{r * .35 + (s if r % 2 == 0 else 5 - s) * .06:.2f}s">'
-                      f"{block(x0 + s * sw, r * bh, sw, bh, kind)}</g>")
+                      f"{woven}</g>")
         cloth += rect(x0 + s * sw - .75, 0, 1.5, rows * bh, INK)
     edge = rows * bh
     cloth += (rect(x0, edge, 360, 3, CREAM) + f'<g class="s"><path d="M{x0 + 6} {edge + 17}l16-9h56l16 9-16 9h-56z" '
@@ -127,39 +151,34 @@ def failures():
                ".p{animation:p .3s ease-out backwards}@keyframes p{from{opacity:0}}")
 
 
-def thread(x, y, count):
-    """One day of cloth. The colour and pattern change with the number of contributions."""
-    if count == 1:
-        return rect(x, y, 16, 16, GREEN) + rect(x, y + 6, 16, 4, GOLD)
-    if count <= 3:
-        return rect(x, y, 16, 16, BLUE) + rect(x, y + 3, 16, 3, GOLD) + rect(x, y + 10, 16, 3, GOLD)
-    if count <= 6:
-        return rect(x, y, 16, 16, RED) + "".join(rect(x + dx, y, 2, 16, c) for dx, c in ((2, GOLD), (7, INK), (12, GOLD)))
-    return (rect(x, y, 16, 16, GOLD) + rect(x + 2, y + 5, 12, 6, INK) + rect(x + 5, y + 2, 6, 12, INK)
-            + rect(x + 5, y + 5, 6, 6, RED))
-
-
 def cloth(data, t):
-    """The last year of contributions, woven. Bare threads are quiet days."""
-    weeks, pitch, top = data["weeks"], 18, 34
-    x0, body = (1000 - len(weeks) * pitch) / 2, ""
-    months = [w[0]["date"][5:7] for w in weeks]
-    for i, week in enumerate(weeks):
-        x = x0 + i * pitch
-        if months[i:i + 3] == [months[i]] * 3 and (i == 0 or months[i - 1] != months[i]):
-            name = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(months[i]) - 1]
-            body += text(name, x, 20, 17, t["soft"])[0]
-        for k, c in enumerate((t["gold"], GREEN, RED)):
-            body += rect(x + 2.5 + k * 5, top, 1.5, 7 * pitch + 10, c, 'opacity=".4"')
-        for d in week:
+    """Twelve small cloths, one per month. The border shows the month's pattern; a day's colour shows its count."""
+    months = {}
+    for d in (d for week in data["weeks"] for d in week):
+        months.setdefault(d["date"][:7], []).append(d)
+    colors = [(1, GREEN, "1 contribution"), (2, BLUE, "2 to 3"), (4, RED, "4 to 6"), (7, GOLD, "7 or more in a day")]
+    body, cell, size = "", 21, 19
+    for i, (key, days) in enumerate(sorted(months.items())[-12:]):
+        m, x0, y0 = int(key[5:]), i % 6 * 170 + 1, i // 6 * 226
+        pattern, *grounds = MONTHS[m - 1]
+        body += text("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[m - 1], x0, y0 + 19, 20, t["text"], 800)[0]
+        body += "".join(motif(x0 + k * 36.25, y0 + 30, 36.25, 36, m, grounds[k % 2]) for k in range(4))
+        first = days[0]["day"] - (int(days[0]["date"][8:]) - 1) % 7  # weekday of the 1st
+        for d in days:
+            slot = int(d["date"][8:]) - 1 + first % 7
+            x, y = x0 + slot % 7 * cell, y0 + 72 + slot // 7 * cell
             if d["count"]:
-                body += f'<g class="d" style="animation-delay:{i * .03:.2f}s">{thread(x, top + 4 + d["day"] * pitch, d["count"])}</g>'
-    x, y = x0, top + 7 * pitch + 30
-    for count, label in ((1, "1 contribution"), (2, "2 to 3"), (4, "4 to 6"), (7, "7 or more in a day")):
-        path, width = text(label, x + 24, y + 14, 18, t["soft"])
-        body, x = body + thread(x, y, count) + path, x + width + 56
-    return svg(1000, y + 24, f'{data["total"]} contributions in the last year, drawn as woven cloth', body,
-               ".d{animation:d .5s ease-out backwards}@keyframes d{from{opacity:0;transform:translateX(-14px)}}")
+                color = [c for least, c, _ in colors if d["count"] >= least][-1]
+                body += f'<g class="d" style="animation-delay:{i * .12 + slot * .02:.2f}s">{rect(x, y, size, size, color)}'
+                body += f'<path fill="{INK}" opacity=".32" shape-rendering="crispEdges" d="{pixels(x, y, size, size, pattern, "o")}"/></g>'
+            else:
+                body += "".join(rect(x + 3 + k * 5.5, y, 1.5, cell, c, 'opacity=".38"') for k, c in enumerate((t["gold"], GREEN, RED)))
+    x, y = 1, 462
+    for _, color, label in colors:
+        path, width = text(label, x + 26, y + 15, 19, t["soft"])
+        body, x = body + rect(x, y, 18, 18, color) + path, x + width + 60
+    return svg(1000, 484, f'{data["total"]} contributions in the last year, drawn as twelve woven cloths with a pattern for each month',
+               body, ".d{animation:d .5s ease-out backwards}@keyframes d{from{opacity:0}}")
 
 
 def stats(data, t):
@@ -199,7 +218,9 @@ def button(label, primary):
 
 
 def band():
-    return svg(1000, 30, "", "".join(block(i * 40, 0, 40, 30, i % 2 * (1 + i // 2 % 2)) for i in range(25)))
+    """All twelve monthly patterns in a row."""
+    return svg(1000, 40, "", "".join(motif(i * 40, 0, 40, 40, i // 2 + 1, MONTHS[i // 2][1]) if i % 2 and i < 24 else
+                                     stripes(i * 40, 0, 40, 40) for i in range(25)))
 
 
 def fetch():
