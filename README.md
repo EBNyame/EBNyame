@@ -1,5 +1,5 @@
 
-<p align="center">
+<!-- <p align="center">
   <img src="https://raw.githubusercontent.com/EBNyame/EBNyame/main/assets/christmas-dev-banner.svg" width="100%" alt="Animated Christmas Developer Banner"/>
 </p>
 
@@ -13,7 +13,7 @@
       alt="Animated Christmas tree with snowfall and fireworks"
     />
   </a>
-</p>
+</p> -->
 
 <p align="center">
   <b>✨ Merry Christmas and a Happy New Year 2027! ✨</b>
