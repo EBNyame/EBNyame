@@ -56,7 +56,7 @@ I chose XGBoost over a Random Forest that scored slightly higher on ROC-AUC, bec
   <img src="https://raw.githubusercontent.com/EBNyame/EBNyame/profile-assets/cloth-light.svg" width="100%" alt="My GitHub contributions over the last year, drawn as woven cloth">
 </picture>
 
-Each square of thread is a day I contributed, and denser weaving means a busier day. Bare threads are still waiting on the loom. The bar below counts my public repositories by main language.
+Each square of thread is a day I contributed, and the kente colours change as the day gets busier. Bare threads are still waiting on the loom. The bar below counts my public repositories by main language.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EBNyame/EBNyame/profile-assets/stats-dark.svg">
