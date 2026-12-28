@@ -1,4 +1,5 @@
 <!-- festive:start -->
+<p align="center"><a href="https://ebnyame.github.io/EBNyame/christmas/"><img src="festive/new-year.svg" alt="Happy New Year 2027" width="100%"></a></p>
 <!-- festive:end -->
 
 <h1 align="center">Exodus Blessed Nyame</h1>
