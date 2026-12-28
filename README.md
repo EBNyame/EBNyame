@@ -2,7 +2,11 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/EBNyame/EBNyame/main/assets/christmas-dev-banner.svg" width="100%" alt="Animated Christmas Developer Banner"/>
 </p>
-
+<p align="center">
+  <a href="https://ebnyame.github.io/christmas/">
+    🎄 Click here to experience my animated Christmas Tree & New Year celebration! 🎆
+  </a>
+</p>
 <h1 align="center">💫 About Me</h1>
 
 I’m a passionate Data Science and Machine Learning enthusiast with a strong foundation in Python and data analysis. I enjoy transforming raw data into meaningful insights and building machine learning models that solve real-world problems.<br>
