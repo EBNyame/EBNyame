@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBNyame | Merry Christmas & Happy New Year 2027</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #142c40, #030914 80%);
+  color: white;
+  font-family: monospace;
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+h1 {
+  color: #ffd166;
+  letter-spacing: 4px;
+  font-size: clamp(22px, 5vw, 42px);
+  text-align: center;
+  text-shadow: 0 0 20px #ffb700;
+  z-index: 2;
+}
+
+.subtitle {
+  color: #9cefc3;
+  font-size: 14px;
+  text-align: center;
+  z-index: 2;
+}
+
+.tree-container {
+  width: min(90vw, 430px);
+  height: min(65vh, 520px);
+  position: relative;
+  z-index: 2;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.branch {
+  fill: none;
+  stroke: #20c879;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 7px #18ed86);
+}
+
+.trunk {
+  fill: #9b653e;
+}
+
+.star {
+  fill: #ffe66d;
+  filter: drop-shadow(0 0 15px gold);
+}
+
+.light {
+  stroke: #fff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.snow {
+  position: absolute;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  z-index: 3;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.footer {
+  color: #8ba9b5;
+  font-size: 12px;
+  margin-top: 10px;
+  z-index: 2;
+}
+
+.year {
+  color: #ffd166;
+  font-size: clamp(30px, 6vw, 48px);
+  font-weight: bold;
+  text-shadow: 0 0 20px #ffb700;
+}
+
+#fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { animation-play-state: paused; }
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+  <canvas id="fireworks"></canvas>
+  <div id="particles"></div>
+
+  <h1>MERRY CHRISTMAS 🎄</h1>
+  <p class="subtitle">A little festive magic from EBNyame</p>
+
+  <div class="tree-container">
+    <svg viewBox="0 0 400 500" id="tree">
+      <defs>
+        <radialGradient id="glow">
+          <stop offset="0%" stop-color="#fff8b0"/>
+          <stop offset="100%" stop-color="#ffba08"/>
+        </radialGradient>
+      </defs>
+
+      <path class="branch" id="treePath"
+        d="M200 30
+           L165 95 L183 95 L135 160
+           L160 160 L105 235
+           L145 235 L70 320
+           L155 320 L155 405
+           L245 405 L245 320
+           L330 320 L255 235
+           L295 235 L240 160
+           L265 160 L217 95
+           L235 95 Z"/>
+
+      <path class="trunk" d="M180 405 H220 V465 H180 Z"/>
+
+      <g id="lights"></g>
+
+      <path id="starPath"
+        d="M200 30
+           L165 95 L183 95 L135 160
+           L160 160 L105 235
+           L145 235 L70 320
+           L155 320 L155 405
+           L245 405 L245 320
+           L330 320 L255 235
+           L295 235 L240 160
+           L265 160 L217 95
+           L235 95 Z"
+        fill="none" stroke="none"/>
+
+      <path class="star" id="movingStar"
+        d="M0 -15 L4 -4 L15 0 L4 4 L0 15 L-4 4 L-15 0 L-4 -4 Z"
+        transform="translate(200 30)"/>
+
+      <g id="decorations"></g>
+    </svg>
+  </div>
+
+  <div class="year">HAPPY NEW YEAR 2027</div>
+  <p class="subtitle">Keep Coding • Keep Creating • Keep Growing</p>
+
+  <div class="footer">Made with ❤️ by EBNyame | GitHub</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Draw the tree progressively
+const tree = $("treePath");
+const length = tree.getTotalLength();
+
+tree.style.strokeDasharray = length;
+tree.style.strokeDashoffset = length;
+
+gsap.to(tree, {
+  strokeDashoffset: 0,
+  duration: 4,
+  ease: "power2.inOut"
+});
+
+// Moving glowing star
+const path = $("starPath");
+const star = $("movingStar");
+const pathLength = path.getTotalLength();
+
+gsap.to({ progress: 0 }, {
+  progress: 1,
+  duration: 9,
+  repeat: -1,
+  ease: "none",
+  onUpdate: function() {
+    const point = path.getPointAtLength(
+      this.targets()[0].progress * pathLength
+    );
+    star.setAttribute("transform",
+      `translate(${point.x} ${point.y})`);
+  }
+});
+
+// Twinkling Christmas lights
+const lights = $("lights");
+const colors = ["#ff4d6d", "#ffd166", "#4cc9f0", "#ffffff", "#c77dff"];
+
+for (let i = 0; i < 55; i++) {
+  const y = 75 + i * 5.8;
+  const width = Math.max(12, (y - 20) * 0.47);
+  const x = 200 + Math.sin(i * 2.1) * width;
+
+  const circle = document.createElementNS(
+    "http://www.w3.org/2000/svg", "circle"
+  );
+
+  circle.setAttribute("cx", x);
+  circle.setAttribute("cy", y);
+  circle.setAttribute("r", 4);
+  circle.setAttribute("fill", colors[i % colors.length]);
+  circle.style.filter = `drop-shadow(0 0 6px ${colors[i % colors.length]})`;
+
+  lights.appendChild(circle);
+
+  gsap.to(circle, {
+    opacity: 0.2,
+    duration: 0.5 + Math.random(),
+    repeat: -1,
+    yoyo: true,
+    delay: Math.random() * 2
+  });
+}
+
+// Decorative ornaments
+const decorations = $("decorations");
+
+for (let i = 0; i < 16; i++) {
+  const ornament = document.createElementNS(
+    "http://www.w3.org/2000/svg", "circle"
+  );
+
+  const y = 100 + i * 17;
+  const x = 200 + (Math.random() - 0.5) * (y - 25) * 0.8;
+
+  ornament.setAttribute("cx", x);
+  ornament.setAttribute("cy", y);
+  ornament.setAttribute("r", 5);
+  ornament.setAttribute("fill", colors[i % colors.length]);
+
+  decorations.appendChild(ornament);
+
+  gsap.to(ornament, {
+    scale: 1.5,
+    transformOrigin: "center",
+    duration: 0.8 + Math.random(),
+    repeat: -1,
+    yoyo: true
+  });
+}
+
+// Snowfall
+for (let i = 0; i < 100; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+  snow.style.left = Math.random() * 100 + "%";
+  snow.style.fontSize = (8 + Math.random() * 15) + "px";
+  snow.style.opacity = 0.3 + Math.random() * 0.7;
+  snow.style.animationDuration = (5 + Math.random() * 9) + "s";
+  snow.style.animationDelay = -Math.random() * 12 + "s";
+
+  document.body.appendChild(snow);
+}
+
+// New Year fireworks
+const canvas = $("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+function burst(x, y) {
+  const colors = ["#ffd166", "#45e68a", "#ff4d6d", "#4cc9f0"];
+
+  for (let i = 0; i < 65; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 1 + Math.random() * 5;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 100,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0, p.life / 100);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.life <= 0) particles.splice(i, 1);
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateFireworks);
+}
+
+animateFireworks();
+
+function randomBurst() {
+  burst(
+    60 + Math.random() * (canvas.width - 120),
+    50 + Math.random() * (canvas.height * 0.55)
+  );
+}
+
+setInterval(randomBurst, 1500);
+</script>
+</body>
+</html>
