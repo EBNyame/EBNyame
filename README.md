@@ -1,91 +1,73 @@
+<!-- festive:start -->
+<!-- festive:end -->
 
-<!-- <p align="center">
-  <img src="https://raw.githubusercontent.com/EBNyame/EBNyame/main/assets/christmas-dev-banner.svg" width="100%" alt="Animated Christmas Developer Banner"/>
-</p>
-
-<h2 align="center">🎄 Christmas & New Year Celebration 🎆</h2>
+<h1 align="center">Exodus Blessed Nyame</h1>
 
 <p align="center">
-  <a href="https://ebnyame.github.io/christmas/">
-    <img
-      src="./assets/christmas-preview.gif"
-      width="700"
-      alt="Animated Christmas tree with snowfall and fireworks"
-    />
-  </a>
-</p> -->
-
-<p align="center">
-  <b>✨ Merry Christmas and a Happy New Year 2027! ✨</b>
+  <b>Data Science &amp; Machine Learning</b><br>
+  BSc Information Technology, University of Ghana · Accra, Ghana
 </p>
 
 <p align="center">
-  <a href="https://ebnyame.github.io/christmas/">
-    Experience the full interactive Christmas celebration →
-  </a>
+  <a href="https://ml-portfolio-two-psi.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-0f766e?style=for-the-badge" alt="Portfolio"></a>
+  <a href="https://linkedin.com/in/exodus-blessed-nyame-715889283"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge" alt="LinkedIn"></a>
+  <a href="mailto:exodusbnyame@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
 </p>
 
-<h1 align="center">💫 About Me</h1>
+I turn raw data into useful insight and build machine learning models for real problems, from predicting equipment failure to understanding why customers leave. I'm also working towards geospatial machine learning: using location data to support mapping and development.
 
-I’m a passionate Data Science and Machine Learning enthusiast with a strong foundation in Python and data analysis. I enjoy transforming raw data into meaningful insights and building machine learning models that solve real-world problems.<br>
-I’m currently focused on strengthening my skills in machine learning algorithms, model evaluation, and AI fundamentals, while continuously improving through hands-on projects and open-source collaboration. I value clean code, critical thinking, and practical problem-solving.<br>
-I’m open to internships, research opportunities, and collaborations in Data Science, Machine Learning, and Artificial Intelligence, where I can learn, contribute, and grow professionally.
+**Open to** internships, research opportunities and collaborations in data science, machine learning and AI.
 
-## 🌐 Socials:
-[![Facebook](https://img.shields.io/badge/Facebook-%231877F2.svg?logo=Facebook&logoColor=white)](https://facebook.com/blessed_exodus)
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/blessed_exodus)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/exodus-blessed-nyame-715889283)
-[![TikTok](https://img.shields.io/badge/TikTok-%23000000.svg?logo=TikTok&logoColor=white)](https://tiktok.com/@realexodus)
-[![Email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:exodusbnyame@gmail.com)
+## Featured projects
 
-# 💻 Tech Stack:
-![Python](https://img.shields.io/badge/python-3670A0?style=flat-square&logo=python&logoColor=ffdd54)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=flat-square&logo=javascript&logoColor=%23F7DF1E)
-![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=flat-square&logo=mysql&logoColor=white)
-![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=flat-square&logo=numpy&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=flat-square&logo=Matplotlib&logoColor=black)
-![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=flat-square&logo=pandas&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-%233F4F75.svg?style=flat-square&logo=plotly&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=flat-square&logo=scikit-learn&logoColor=white)
-![SciPy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=flat-square&logo=scipy&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=flat-square&logo=TensorFlow&logoColor=white)
-![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=flat-square&logo=github&logoColor=white)
+### [Predictive Maintenance for Mining Equipment](https://github.com/EBNyame/Mine_Machinery_Failure_prediction-master/tree/main/Mine_Machinery_Failure_prediction-master)
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,js,mysql,numpy,pandas,scikitlearn,tensorflow,github&perline=8" />
-</p>
+My BSc project. It estimates the risk of machine failure from sensor readings and shows the result, with the factors behind it, in an interactive Streamlit dashboard.
 
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=EBNyame&theme=transparent&hide_border=false&include_all_commits=true&count_private=false)<br/>
-![](https://nirzak-streak-stats.vercel.app/?user=EBNyame&theme=transparent&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=EBNyame&theme=transparent&hide_border=false&include_all_commits=true&count_private=false&layout=compact)
+- XGBoost model trained on the 10,000-record AI4I 2020 dataset
+- ROC-AUC of 0.96 on held-out data, catching 75% of failures with 91% precision
 
-## 🐍 Contribution Graph
+`Python` `XGBoost` `scikit-learn` `Streamlit` `Docker`
+
+### More work
+
+| Project | What it does | Tools |
+|---|---|---|
+| [Heart Disease Classification](https://github.com/EBNyame/End-To-End-Heart-Disease-Classificaation) | Compares three classifiers and tunes the best one, reaching 84% cross-validated accuracy | scikit-learn, pandas |
+| [Telecom Churn Analysis](https://github.com/EBNyame/Telecom-Analysis) | Explores 7,043 customers to find what drives churn, such as month-to-month contracts and short tenure | pandas, seaborn |
+| [EV Battery Charging Analysis](https://github.com/EBNyame/ev-battery-charging-data) | Examines how charging mode and temperature relate to battery wear | pandas, seaborn |
+| [Music Popularity Prediction](https://github.com/EBNyame/Music-Popularity-Prediction) | Predicts a song's Spotify popularity from its audio features | scikit-learn, Random Forest |
+
+## Tech stack
+
+**Languages**<br>
+![Python](https://img.shields.io/badge/Python-3670A0?style=flat-square&logo=python&logoColor=ffdd54)
+![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=F7DF1E)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+
+**Machine learning**<br>
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-1f6f8b?style=flat-square)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
+
+**Data and visualisation**<br>
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-0C55A5?style=flat-square&logo=scipy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557c?style=flat-square)
+![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+
+## Contributions
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EBNyame/EBNyame/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/EBNyame/EBNyame/output/github-contribution-grid-snake.svg">
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/EBNyame/EBNyame/output/github-contribution-grid-snake.svg">
+  <img alt="Animated snake moving across my GitHub contribution graph" src="https://raw.githubusercontent.com/EBNyame/EBNyame/output/github-contribution-grid-snake.svg" width="100%">
 </picture>
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=EBNyame&theme=radical&no-frame=false&no-bg=false&margin-w=4)
-
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight)
-
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=EBNyame&limit=5&theme=dark&combine_all_yearly_contributions=true)
-
----
-
 <p align="center">
-  🎄 <b>Keep Coding. Keep Creating. Keep Growing.</b> 🎄
-</p>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:087b48,50:152b35,100:45e68a&height=100&section=footer"/>
-</p>
-
-<p align="center">
-  <img src="https://visitcount.itsvg.in/api?id=EBNyame&icon=0&color=0"/>
+  Also on
+  <a href="https://instagram.com/blessed_exodus">Instagram</a> ·
+  <a href="https://tiktok.com/@realexodus">TikTok</a> ·
+  <a href="https://facebook.com/blessed_exodus">Facebook</a>
 </p>
