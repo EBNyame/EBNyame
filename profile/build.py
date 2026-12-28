@@ -24,8 +24,8 @@ BUTTONS = {"portfolio": "Portfolio", "linkedin": "LinkedIn", "email": "Email me"
 
 INK, CREAM = "#11151c", "#f7ecd4"
 GOLD, GREEN, RED, BLUE = "#f2b01e", "#1f9d61", "#dc4a30", "#3a66d9"
-THEMES = {"dark": dict(text="#f0f3f6", soft="#9aa4af", warp="#39424d", gold=GOLD),
-          "light": dict(text="#1b2027", soft="#59636e", warp="#cfd6dd", gold="#c98500")}
+THEMES = {"dark": dict(text="#f0f3f6", soft="#9aa4af", gold=GOLD),
+          "light": dict(text="#1b2027", soft="#59636e", gold="#c98500")}
 FONTS = pathlib.Path("node_modules/@fontsource/bricolage-grotesque/files")
 FACES = {w: TTFont(FONTS / f"bricolage-grotesque-latin-{w}-normal.woff") for w in (500, 800)}
 
@@ -127,8 +127,20 @@ def failures():
                ".p{animation:p .3s ease-out backwards}@keyframes p{from{opacity:0}}")
 
 
+def thread(x, y, count):
+    """One day of cloth. The colour and pattern change with the number of contributions."""
+    if count == 1:
+        return rect(x, y, 16, 16, GREEN) + rect(x, y + 6, 16, 4, GOLD)
+    if count <= 3:
+        return rect(x, y, 16, 16, BLUE) + rect(x, y + 3, 16, 3, GOLD) + rect(x, y + 10, 16, 3, GOLD)
+    if count <= 6:
+        return rect(x, y, 16, 16, RED) + "".join(rect(x + dx, y, 2, 16, c) for dx, c in ((2, GOLD), (7, INK), (12, GOLD)))
+    return (rect(x, y, 16, 16, GOLD) + rect(x + 2, y + 5, 12, 6, INK) + rect(x + 5, y + 2, 6, 12, INK)
+            + rect(x + 5, y + 5, 6, 6, RED))
+
+
 def cloth(data, t):
-    """The last year of contributions. Bare threads are quiet days; busier days are woven more densely."""
+    """The last year of contributions, woven. Bare threads are quiet days."""
     weeks, pitch, top = data["weeks"], 18, 34
     x0, body = (1000 - len(weeks) * pitch) / 2, ""
     months = [w[0]["date"][5:7] for w in weeks]
@@ -137,18 +149,16 @@ def cloth(data, t):
         if months[i:i + 3] == [months[i]] * 3 and (i == 0 or months[i - 1] != months[i]):
             name = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(months[i]) - 1]
             body += text(name, x, 20, 17, t["soft"])[0]
-        for k in range(3):
-            body += rect(x + 2.5 + k * 5, top, 1.5, 7 * pitch + 10, t["warp"])
+        for k, c in enumerate((t["gold"], GREEN, RED)):
+            body += rect(x + 2.5 + k * 5, top, 1.5, 7 * pitch + 10, c, 'opacity=".4"')
         for d in week:
-            if not d["level"]:
-                continue
-            y = top + 4 + d["day"] * pitch
-            bands = {1: [(6, 4)], 2: [(2, 4), (10, 4)], 3: [(0, 4), (6, 4), (12, 4)], 4: [(0, 16)]}[d["level"]]
-            cell = "".join(rect(x, y + dy, 16, bh, t["gold"]) for dy, bh in bands)
-            if d["level"] == 4:
-                cell += rect(x + 5, y + 5, 6, 6, RED)
-            body += f'<g class="d" style="animation-delay:{i * .03:.2f}s">{cell}</g>'
-    return svg(1000, top + 7 * pitch + 14, f'{data["total"]} contributions in the last year, drawn as woven cloth', body,
+            if d["count"]:
+                body += f'<g class="d" style="animation-delay:{i * .03:.2f}s">{thread(x, top + 4 + d["day"] * pitch, d["count"])}</g>'
+    x, y = x0, top + 7 * pitch + 30
+    for count, label in ((1, "1 contribution"), (2, "2 to 3"), (4, "4 to 6"), (7, "7 or more in a day")):
+        path, width = text(label, x + 24, y + 14, 18, t["soft"])
+        body, x = body + thread(x, y, count) + path, x + width + 56
+    return svg(1000, y + 24, f'{data["total"]} contributions in the last year, drawn as woven cloth', body,
                ".d{animation:d .5s ease-out backwards}@keyframes d{from{opacity:0;transform:translateX(-14px)}}")
 
 
@@ -194,17 +204,15 @@ def band():
 
 def fetch():
     query = """query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions
-      weeks{contributionDays{date weekday contributionCount contributionLevel}}}}
+      weeks{contributionDays{date weekday contributionCount}}}}
       repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount nodes{primaryLanguage{name}}}}}"""
     req = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": query, "variables": {"u": USER}}).encode(),
                                  {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"})
     user = json.load(urllib.request.urlopen(req, timeout=30))["data"]["user"]
     cal, repos = user["contributionsCollection"]["contributionCalendar"], user["repositories"]
-    levels = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
     return {"total": cal["totalContributions"], "repos": repos["totalCount"],
             "languages": Counter(n["primaryLanguage"]["name"] for n in repos["nodes"] if n["primaryLanguage"]),
-            "weeks": [[{"date": d["date"], "day": d["weekday"], "count": d["contributionCount"],
-                        "level": levels.index(d["contributionLevel"])} for d in w["contributionDays"]] for w in cal["weeks"]]}
+            "weeks": [[{"date": d["date"], "day": d["weekday"], "count": d["contributionCount"]} for d in w["contributionDays"]] for w in cal["weeks"]]}
 
 
 def main():
