@@ -1,0 +1,40 @@
+name: Festive banner
+
+on:
+  schedule:
+    - cron: "7 0 * * *" # every day, just after midnight UTC (Ghana time)
+  push:
+    paths:
+      - "festive/festive.py"
+      - ".github/workflows/festive.yml"
+  workflow_dispatch:
+    inputs:
+      show:
+        description: "Which banner to show (anything but auto lasts until the next daily run)"
+        type: choice
+        options: [auto, christmas, new-year, none]
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency: festive-banner
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Update the banner
+        env:
+          SHOW: ${{ inputs.show || 'auto' }}
+        run: python3 festive/festive.py "$SHOW"
+      - name: Save changes
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update festive banner"
+          git pull --rebase
+          git push
